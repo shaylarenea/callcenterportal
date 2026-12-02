@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call Center Knowledge Base</title>
+  <style>
+    :root {
+      --primary-color: #004085;
+      --secondary-color: #007bff;
+      --accent-color: #e9ecef;
+      --text-dark: #212529;
+      --text-muted: #6c757d;
+      --border-color: #dee2e6;
+      --white: #ffffff;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: #f8f9fa;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* Banner */
+    .banner {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .banner h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #1a252f;
+      display: flex;
+      padding: 0 2rem;
+    }
+
+    .navbar a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 1.2rem;
+      display: inline-block;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .navbar a:hover,
+    .navbar a.active {
+      background-color: var(--secondary-color);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Controls: Search Bar */
+    .controls-panel {
+      background: var(--white);
+      padding: 1.25rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    }
+
+    /* Layout: Sidebar & KB Content */
+    .kb-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .kb-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Category Sidebar */
+    .kb-sidebar {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1rem;
+      height: fit-content;
+    }
+
+    .kb-sidebar h3 {
+      font-size: 1rem;
+      color: var(--primary-color);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .category-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .category-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .category-btn:hover,
+    .category-btn.active {
+      background-color: var(--accent-color);
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    /* KB Article Cards */
+    .kb-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .kb-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .kb-card-header {
+      padding: 1rem 1.25rem;
+      background-color: #f1f3f5;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kb-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .kb-badge {
+      background-color: var(--secondary-color);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+
+    .kb-card-body {
+      padding: 1.25rem;
+    }
+
+    .kb-text {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .kb-tip {
+      background: #e8f4fd;
+      border-left: 4px solid var(--secondary-color);
+      padding: 0.75rem;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.9rem;
+      color: var(--primary-color);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Banner -->
+  <header class="banner">
+    <h1>Apex Global Services | Call Center Portal</h1>
+    <span>Agent ID: 88402</span>
+  </header>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="callcenterportal.html">Procedures</a>
+    <a href="callscripts.html">Call Scripts</a>
+    <a href="knowledge.html" class="active">Knowledge Base</a>
+    <a href="knowledgebase.html">Escalations</a>
+    <a href="systemstatus.html">System Status</a>
+  </nav>
+
+  <div class="container">
+    <!-- Controls: Search Bar -->
+    <section class="controls-panel">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search knowledge base articles, policies, hardware, or terms..." onkeyup="filterArticles()" />
+    </section>
+
+    <!-- Main Layout -->
+    <div class="kb-layout">
+      
+      <!-- Sidebar Categories -->
+      <aside class="kb-sidebar">
+        <h3>Categories</h3>
+        <ul class="category-list">
+          <li><button class="category-btn active" onclick="filterCategory('ALL', this)">All Articles</button></li>
+          <li><button class="category-btn" onclick="filterCategory('Security', this)">Security & Access</button></li>
+          <li><button class="category-btn" onclick="filterCategory('Billing', this)">Billing & Payments</button></li>
+          <li><button class="category-btn" onclick="filterCategory('Hardware', this)">Hardware & Peripherals</button></li>
+          <li><button class="category-btn" onclick="filterCategory('Policies', this)">General Policies</button></li>
+        </ul>
+      </aside>
+
+      <!-- Articles Container -->
+      <main class="kb-grid" id="kbGrid">
+
+        <!-- Article 1 -->
+        <article class="kb-card" data-category="Security" data-keywords="two factor authentication 2fa security password reset">
+          <div class="kb-card-header">
+            <span class="kb-title">Understanding Two-Factor Authentication (2FA)</span>
+            <span class="kb-badge">Security</span>
+          </div>
+          <div class="kb-card-body">
+            <p class="kb-text">Two-factor authentication adds an extra layer of security beyond just a password. Customers must verify their identity via SMS code, authenticator app (like Google Authenticator), or backup security answers before agents can clear account locks.</p>
+            <div class="kb-tip"><strong>Agent Tip:</strong> Never bypass 2FA verification over the phone unless manager override authorization code is entered into the portal.</div>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="kb-card" data-category="Billing" data-keywords="refund policy proration billing cycle charges">
+          <div class="kb-card-header">
+            <span class="kb-title">Subscription Proration & Refund Guidelines</span>
+            <span class="kb-badge">Billing</span>
+          </div>
+          <div class="kb-card-body">
+            <p class="kb-text">When a customer upgrades or cancels mid-cycle, our billing engine automatically calculates prorated charges or credits. Full refunds are only permitted within 7 days of initial subscription purchase if service was completely unused.</p>
+            <div class="kb-tip"><strong>Agent Tip:</strong> Check the "Billing History" tab in the CRM to view real-time ledger updates before issuing credit adjustments.</div>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="kb-card" data-category="Hardware" data-keywords="headset compatibility audio troubleshooting usb bluetooth">
+          <div class="kb-card-header">
+            <span class="kb-title">Approved Agent Headsets & Audio Troubleshooting</span>
+            <span class="kb-badge">Hardware</span>
+          </div>
+          <div class="kb-card-body">
+            <p class="kb-text">Standard call center workstations require USB-wired noise-canceling headsets (Plantronics/Poly or Jabra models). Bluetooth devices are restricted due to potential interference and latency issues with the VoIP softphone client.</p>
+            <div class="kb-tip"><strong>Agent Tip:</strong> If callers report static or low volume, check that the browser softphone input is explicitly mapped to the USB Headset rather than default computer speakers.</div>
+          </div>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="kb-card" data-category="Policies" data-keywords="data privacy gdpr customer information verification">
+          <div class="kb-card-header">
+            <span class="kb-title">Data Privacy & Information Disclosure Policy</span>
+            <span class="kb-badge">Policies</span>
+          </div>
+          <div class="kb-card-body">
+            <p class="kb-text">Under company compliance and data protection regulations, agents must never disclose account usernames, billing details, or order history to anyone other than the registered account holder—even if they share the same household.</p>
+            <div class="kb-tip"><strong>Agent Tip:</strong> If an authorized third party calls, verify that a formal Power of Attorney or Delegated User profile is active on the account file.</div>
+          </div>
+        </article>
+
+      </main>
+
+    </div>
+
+    <!-- No Results Box -->
+    <div id="noResults" class="no-results">
+      <p>No matching knowledge base articles found.</p>
+    </div>
+  </div>
+
+  <script>
+    // Live Search Filter Logic
+    function filterArticles() {
+  const query = document
+    .getElementById('searchInput')
+    .value
+    .toLowerCase()
+    .trim();
+
+  const searchTerms = query.split(" ");
+
+  const cards = document.querySelectorAll('.kb-card');
+
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+
+    const keywords = (
+      card.getAttribute('data-keywords') || ''
+    ).toLowerCase();
+
+    const category = card.getAttribute('data-category');
+
+    const activeButton =
+      document.querySelector('.category-btn.active');
+
+    const currentCategory = activeButton
+      ? activeButton.textContent.trim()
+      : 'All Articles';
+
+    const matchesCategory =
+      currentCategory === 'All Articles' ||
+      category.toLowerCase() ===
+      currentCategory.split(' ')[0].toLowerCase();
+
+    const searchableContent =
+      text + ' ' + keywords;
+
+    const matchesSearch =
+      searchTerms.every(term =>
+        searchableContent.includes(term)
+      );
+
+    if (matchesSearch && matchesCategory) {
+      card.style.display = 'block';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  document.getElementById('noResults').style.display =
+    visibleCount === 0 ? 'block' : 'none';
+}
+
+    // Category Sidebar Filter Logic
+    function filterCategory(category, btnElement) {
+      document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      filterArticles();
+    }
+  </script>
+
+</body>
+</html>

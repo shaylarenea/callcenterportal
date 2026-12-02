@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call Center Call Scripts</title>
+  <style>
+    :root {
+      --primary-color: #004085;
+      --secondary-color: #007bff;
+      --accent-color: #e9ecef;
+      --text-dark: #212529;
+      --text-muted: #6c757d;
+      --border-color: #dee2e6;
+      --white: #ffffff;
+      --success-color: #28a745;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: #f8f9fa;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* Banner */
+    .banner {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .banner h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #1a252f;
+      display: flex;
+      padding: 0 2rem;
+    }
+
+    .navbar a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 1.2rem;
+      display: inline-block;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .navbar a:hover,
+    .navbar a.active {
+      background-color: var(--secondary-color);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Controls: Search & Category Filter */
+    .controls-panel {
+      background: var(--white);
+      padding: 1.25rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    }
+
+    .category-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-color);
+      background-color: var(--white);
+      color: var(--primary-color);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border-color: var(--primary-color);
+    }
+
+    /* Script Cards */
+    .script-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .script-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .script-header {
+      padding: 1rem 1.25rem;
+      background-color: #f1f3f5;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .script-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .script-badge {
+      background-color: var(--secondary-color);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+
+    .script-body {
+      padding: 1.25rem;
+    }
+
+    .script-description {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .script-box-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      background: #fafafa;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 1rem;
+    }
+
+    .script-pre {
+      width: 100%;
+      background: var(--white);
+      padding: 0.85rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      font-family: var(--font-family);
+      font-size: 1rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .copy-btn {
+      background-color: var(--secondary-color);
+      color: var(--white);
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--primary-color);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Banner -->
+  <header class="banner">
+    <h1>Apex Global Services | Call Center Portal</h1>
+    <span>Agent ID: 88402</span>
+  </header>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">Procedures</a>
+    <a href="callscripts.html" class="active">Call Scripts</a>
+    <a href="#">Knowledge Base</a>
+    <a href="#">Escalations</a>
+    <a href="#">System Status</a>
+  </nav>
+
+  <div class="container">
+    <!-- Controls: Search & Category Filters -->
+    <section class="controls-panel">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search call scripts by keyword, scenario, or tag..." onkeyup="filterScripts()" />
+      <div class="category-filter" id="categoryFilter">
+        <button class="filter-btn active" onclick="filterCategory('ALL', this)">ALL</button>
+        <button class="filter-btn" onclick="filterCategory('Verification', this)">Verification</button>
+        <button class="filter-btn" onclick="filterCategory('De-escalation', this)">De-escalation</button>
+        <button class="filter-btn" onclick="filterCategory('Billing', this)">Billing</button>
+        <button class="filter-btn" onclick="filterCategory('Closing', this)">Closing</button>
+      </div>
+    </section>
+
+    <!-- Script List Grid -->
+    <main class="script-grid" id="scriptGrid">
+
+      <!-- Script 1 -->
+      <article class="script-card" data-category="Verification" data-keywords="account lockout security unlock verification code">
+        <div class="script-header">
+          <span class="script-title">Account Lockout & Security Reset</span>
+          <span class="script-badge">Verification</span>
+        </div>
+        <div class="script-body">
+          <p class="script-description">Use this script when a customer calls in after being locked out due to multiple failed password attempts.</p>
+          <div class="script-box-wrapper">
+            <pre id="script-1" class="script-pre">"Hello [Customer Name], thank you for calling Apex Global Services. For your security, I see your account was temporarily locked after 3 unsuccessful login attempts. I can help unlock that right now. May I please verify your registered email address or phone number?"</pre>
+            <button class="copy-btn" onclick="copyScript('script-1', this)">Copy Script</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Script 2 -->
+      <article class="script-card" data-category="De-escalation" data-keywords="angry frustrated upset empathize wait time issue">
+        <div class="script-header">
+          <span class="script-title">Empathy & De-escalation Statement</span>
+          <span class="script-badge">De-escalation</span>
+        </div>
+        <div class="script-body">
+          <p class="script-description">Use this when a customer is agitated, frustrated with wait times, or experiencing an ongoing service glitch.</p>
+          <div class="script-box-wrapper">
+            <pre id="script-2" class="script-pre">"I completely understand how frustrating this situation is, [Customer Name], and I apologize for the inconvenience this has caused you. I am fully committed to working with you right now to get this resolved as quickly as possible."</pre>
+            <button class="copy-btn" onclick="copyScript('script-2', this)">Copy Script</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Script 3 -->
+      <article class="script-card" data-category="Billing" data-keywords="billing charge dispute refund invoice payment">
+        <div class="script-header">
+          <span class="script-title">Billing Dispute / Charge Inquiry</span>
+          <span class="script-badge">Billing</span>
+        </div>
+        <div class="script-body">
+          <p class="script-description">Use when a customer inquires about an unexpected charge or requests a review of their recent statement.</p>
+          <div class="script-box-wrapper">
+            <pre id="script-3" class="script-pre">"I'd be more than happy to review your most recent statement with you, [Customer Name]. Let's look over the line-item charges together to make sure everything is completely accurate. Can I confirm your account number?"</pre>
+            <button class="copy-btn" onclick="copyScript('script-3', this)">Copy Script</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Script 4 -->
+      <article class="script-card" data-category="Closing" data-keywords="closing wrap up anything else satisfaction call ending">
+        <div class="script-header">
+          <span class="script-title">Call Wrap-Up & Closing Statement</span>
+          <span class="script-badge">Closing</span>
+        </div>
+        <div class="script-body">
+          <p class="script-description">Standard closing script to ensure all customer needs have been fully met before hanging up.</p>
+          <div class="script-box-wrapper">
+            <pre id="script-4" class="script-pre">"Is there anything else I can assist you with today, [Customer Name]? Thank you for choosing Apex Global Services. Have a wonderful rest of your day!"</pre>
+            <button class="copy-btn" onclick="copyScript('script-4', this)">Copy Script</button>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- No Results Message -->
+    <div id="noResults" class="no-results">
+      <p>No matching call scripts found.</p>
+    </div>
+  </div>
+
+  <script>
+    // Search Filter Logic
+    function filterScripts() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.script-card');
+      const activeCategoryBtn = document.querySelector('.filter-btn.active');
+      const currentCategory = activeCategoryBtn ? activeCategoryBtn.innerText : 'ALL';
+      
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const category = card.getAttribute('data-category');
+        
+        const matchesSearch = text.includes(query);
+        const matchesCategory = (currentCategory === 'ALL' || category === currentCategory);
+
+        if (matchesSearch && matchesCategory) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    // Category Filter Button Logic
+    function filterCategory(category, btnElement) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      filterScripts();
+    }
+
+    // Copy Script Functionality
+    function copyScript(elementId, btnElement) {
+      const textToCopy = document.getElementById(elementId).innerText;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = btnElement.innerText;
+        btnElement.innerText = "Copied!";
+        btnElement.style.backgroundColor = "var(--success-color)";
+        
+        setTimeout(() => {
+          btnElement.innerText = originalText;
+          btnElement.style.backgroundColor = "";
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call Center Escalations</title>
+  <style>
+    :root {
+      --primary-color: #004085;
+      --secondary-color: #007bff;
+      --accent-color: #e9ecef;
+      --text-dark: #212529;
+      --text-muted: #6c757d;
+      --border-color: #dee2e6;
+      --white: #ffffff;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: #f8f9fa;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* Banner */
+    .banner {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .banner h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #1a252f;
+      display: flex;
+      padding: 0 2rem;
+    }
+
+    .navbar a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 1.2rem;
+      display: inline-block;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .navbar a:hover,
+    .navbar a.active {
+      background-color: var(--secondary-color);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Controls: Search & Severity Filter */
+    .controls-panel {
+      background: var(--white);
+      padding: 1.25rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    }
+
+    .severity-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-color);
+      background-color: var(--white);
+      color: var(--primary-color);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border-color: var(--primary-color);
+    }
+
+    /* Escalation Cards Grid */
+    .escalation-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .escalation-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .escalation-header {
+      padding: 1rem 1.25rem;
+      background-color: #f1f3f5;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .escalation-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .badge-tier1 { background-color: var(--secondary-color); color: var(--white); }
+    .badge-tier2 { background-color: #d39e00; color: var(--white); }
+    .badge-exec { background-color: var(--danger-color); color: var(--white); }
+
+    .escalation-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+
+    .escalation-body {
+      padding: 1.25rem;
+    }
+
+    .escalation-desc {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .details-list {
+      margin-left: 1.25rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .details-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Template Box Wrapper */
+    .template-box-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      background: #fafafa;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 1rem;
+    }
+
+    .template-pre {
+      width: 100%;
+      background: var(--white);
+      padding: 0.85rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      font-family: var(--font-family);
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .copy-btn {
+      background-color: var(--secondary-color);
+      color: var(--white);
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--primary-color);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Banner -->
+  <header class="banner">
+    <h1>Apex Global Services | Call Center Portal</h1>
+    <span>Agent ID: 88402</span>
+  </header>
+
+   <!-- Navbar -->
+  <nav class="navbar">
+    <a href="callcenterportal.html">Procedures</a>
+    <a href="callscripts.html">Call Scripts</a>
+    <a href="knowledge.html" class="active">Knowledge Base</a>
+    <a href="knowledgebase.html">Escalations</a>
+    <a href="systemstatus.html">System Status</a>
+  </nav>
+
+  <div class="container">
+    <!-- Controls: Search & Severity Filters -->
+    <section class="controls-panel">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search escalation protocols by department, keyword, or tier..." onkeyup="filterEscalations()" />
+      <div class="severity-filter" id="severityFilter">
+        <button class="filter-btn active" data-filter="ALL" onclick="filterCategory('ALL', this)">ALL</button>
+        <button class="filter-btn" data-filter="Tier 1" onclick="filterCategory('Tier 1', this)">Tier 1 (Supervisor)</button>
+        <button class="filter-btn" data-filter="Tier 2" onclick="filterCategory('Tier 2', this)">Tier 2 (Tech Lead)</button>
+        <button class="filter-btn" data-filter="Executive" onclick="filterCategory('Executive', this)">Executive Support</button>
+      </div>
+    </section>
+
+    <!-- Escalations List Grid -->
+    <main class="escalation-grid" id="escalationGrid">
+
+      <!-- Escalation 1 -->
+      <article class="escalation-card" data-category="Tier 1" data-keywords="supervisor tier 1 angry customer policy override">
+        <div class="escalation-header">
+          <span class="escalation-title">Tier 1: Standard Supervisor Escalation</span>
+          <span class="escalation-badge badge-tier1">Tier 1</span>
+        </div>
+        <div class="escalation-body">
+          <p class="escalation-desc">Use when a customer requests a supervisor due to unresolved dissatisfaction, policy disputes, or exceptions that exceed front-line agent authority limits.</p>
+          <ul class="details-list">
+            <li><strong>SLA Response Time:</strong> Within 3 minutes via warm transfer or queue callback.</li>
+            <li><strong>Required CRM Note:</strong> Full account history, reason for dispute, and specific policy rule questioned.</li>
+          </ul>
+          <div class="template-box-wrapper">
+            <pre id="esc-1" class="template-pre">[SUPERVISOR ESCALATION] Customer: [Customer Name] | Account: [Account ID] | Reason: Demanding exception to billing late fee policy. Verified 2FA completed. Transferring to active queue.</pre>
+            <button class="copy-btn" onclick="copyEscalation('esc-1', this)">Copy Escalation Note</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Escalation 2 -->
+      <article class="escalation-card" data-category="Tier 2" data-keywords="tier 2 technical lead system bug database outage">
+        <div class="escalation-header">
+          <span class="escalation-title">Tier 2: Technical Lead & System Outage</span>
+          <span class="escalation-badge badge-tier2">Tier 2</span>
+        </div>
+        <div class="escalation-body">
+          <p class="escalation-desc">Use when encountering persistent software glitches, admin portal error 500s, database synchronization loops, or unresolvable account provisioning failures.</p>
+          <ul class="details-list">
+            <li><strong>SLA Response Time:</strong> 15 - 30 minutes via internal ticket escalation.</li>
+            <li><strong>Required Info:</strong> Error code, timestamp, user affected, and screenshot if available.</li>
+          </ul>
+          <div class="template-box-wrapper">
+            <pre id="esc-2" class="template-pre">[TECH TICKET ESCALATION] Error Code: 500-AuthSync | Impact: User unable to complete password reset loop | Steps Tried: Clear browser cache, re-issued 2FA token | Ticket Priority: High</pre>
+            <button class="copy-btn" onclick="copyEscalation('esc-2', this)">Copy Escalation Note</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Escalation 3 -->
+      <article class="escalation-card" data-category="Executive" data-keywords="executive support legal threat media compliance fraud">
+        <div class="escalation-header">
+          <span class="escalation-title">Executive Support & Legal Threat Protocol</span>
+          <span class="escalation-badge badge-exec">Executive</span>
+        </div>
+        <div class="escalation-body">
+          <p class="escalation-desc">Use immediately when a customer threatens legal action, regulatory reporting (FTC, CFPB), media exposure, or reports severe data security/identity fraud breaches.</p>
+          <ul class="details-list">
+            <li><strong>SLA Response Time:</strong> Immediate warm handoff or urgent priority callback (Under 5 mins).</li>
+            <li><strong>Mandatory Action:</strong> Flag account with "Legal/Compliance Hold" and notify Executive Relations lead.</li>
+          </ul>
+          <div class="template-box-wrapper">
+            <pre id="esc-3" class="template-pre">[EXECUTIVE/LEGAL HOLD] Account: [Account ID] | Threat Level: High (Legal Action Threatened) | Details: Customer alleging unauthorized financial charges and threatening regulatory complaint. Account locked and escalated to Executive Relations.</pre>
+            <button class="copy-btn" onclick="copyEscalation('esc-3', this)">Copy Escalation Note</button>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- No Results Message -->
+    <div id="noResults" class="no-results">
+      <p>No matching escalation protocols found.</p>
+    </div>
+  </div>
+
+  <script>
+    // Live Search & Filter Logic
+    function filterEscalations() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.escalation-card');
+      const activeFilterBtn = document.querySelector('.filter-btn.active');
+      const currentCategory = activeFilterBtn ? activeFilterBtn.getAttribute('data-filter') : 'ALL';
+      
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const category = card.getAttribute('data-category');
+        
+        const matchesSearch = text.includes(query);
+        const matchesCategory = (currentCategory === 'ALL' || category === currentCategory);
+
+        if (matchesSearch && matchesCategory) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    // Category Filter Button Logic
+    function filterCategory(category, btnElement) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      filterEscalations();
+    }
+
+    // Copy Escalation Template Functionality
+    function copyEscalation(elementId, btnElement) {
+      const textToCopy = document.getElementById(elementId).innerText;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = btnElement.innerText;
+        btnElement.innerText = "Copied!";
+        btnElement.style.backgroundColor = "var(--success-color)";
+        
+        setTimeout(() => {
+          btnElement.innerText = originalText;
+          btnElement.style.backgroundColor = "";
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+  </script>
+
+</body>
+</html>
