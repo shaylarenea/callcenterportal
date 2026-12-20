@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call Center Standard Operating Procedures</title>
+  <style>
+    :root {
+      --primary-color: #004085;
+      --secondary-color: #007bff;
+      --accent-color: #e9ecef;
+      --text-dark: #212529;
+      --text-muted: #6c757d;
+      --border-color: #dee2e6;
+      --white: #ffffff;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: #f8f9fa;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* Banner */
+    .banner {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .banner h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #1a252f;
+      display: flex;
+      padding: 0 2rem;
+    }
+
+    .navbar a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 1.2rem;
+      display: inline-block;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .navbar a:hover,
+    .navbar a.active {
+      background-color: var(--secondary-color);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Controls: Search & Alphabet Filter */
+    .controls-panel {
+      background: var(--white);
+      padding: 1.25rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    }
+
+    .alpha-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .alpha-btn {
+      border: 1px solid var(--border-color);
+      background-color: var(--white);
+      color: var(--primary-color);
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .alpha-btn:hover,
+    .alpha-btn.active {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border-color: var(--primary-color);
+    }
+
+    /* Accordion Components */
+    .accordion-item {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: none;
+      padding: 1rem 1.25rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .accordion-header:hover {
+      background-color: var(--accent-color);
+    }
+
+    .accordion-icon {
+      transition: transform 0.3s;
+    }
+
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 1.25rem;
+      border-top: 1px solid var(--border-color);
+      background-color: #fafafa;
+    }
+
+    /* Tab Controls Inside Accordion Body */
+    .tab-buttons {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary-color);
+    }
+
+    .tab-btn.active {
+      color: var(--secondary-color);
+      border-bottom-color: var(--secondary-color);
+    }
+
+    .tab-content {
+      display: none;
+      background: var(--white);
+      padding: 1rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Template & Centered Copy Box Styles */
+    .template-box-wrapper {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* Centers items horizontally */
+      gap: 0.75rem;
+    }
+
+    .template-pre {
+      width: 100%;
+      background: #f4f4f4;
+      padding: 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      font-family: monospace;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background-color: var(--secondary-color);
+      color: var(--white);
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--primary-color);
+    }
+
+    /* Document Table Styles */
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .doc-table td {
+      padding: 0.75rem 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    .doc-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .doc-name {
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .doc-size {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-left: 0.5rem;
+    }
+
+    .download-btn {
+      background-color: var(--secondary-color);
+      color: var(--white);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-block;
+      transition: background 0.2s;
+      text-align: center;
+    }
+
+    .download-btn:hover {
+      background-color: var(--primary-color);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Banner -->
+  <header class="banner">
+    <h1>Apex Global Services | Call Center Portal</h1>
+    <span>Agent ID: 88402</span>
+  </header>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="call_center_procedures_A_to_Z.html">Procedures</a>
+    <a href="callscripts.html">Call Scripts</a>
+    <a href="knowledge.html" class="active">Knowledge Base</a>
+    <a href="knowledgebase.html">Escalations</a>
+    <a href="systemstatus.html">System Status</a>
+  </nav>
+
+  <div class="container">
+    <!-- Controls: Search & Alpha Filters -->
+    <section class="controls-panel">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search procedure title, keywords, or topic..." />
+      <div class="alpha-filter" id="alphaFilter">
+        <button class="alpha-btn active" data-letter="ALL">ALL</button>
+      </div>
+    </section>
+
+    <!-- Procedures Accordion Section -->
+    <main id="procedureList">
+
+      <!-- Procedure Item A -->
+      <article class="accordion-item" data-title="Account Lockout Resolution">
+        <button class="accordion-header">
+          <span>Account Lockout Resolution</span>
+          <span class="accordion-icon">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab(event, 'overview-1')">Overview</button>
+            <button class="tab-btn" onclick="switchTab(event, 'steps-1')">Steps</button>
+            <button class="tab-btn" onclick="switchTab(event, 'advise-1')">Advise Caller</button>
+            <button class="tab-btn" onclick="switchTab(event, 'templates-1')">Templates</button>
+            <button class="tab-btn" onclick="switchTab(event, 'docs-1')">Documents</button>
+          </div>
+
+          <div id="overview-1" class="tab-content active">
+            <p><strong>Overview:</strong> Outlines standard verification steps to safely unlock a customer account following 3 failed password attempts.</p>
+          </div>
+          <div id="steps-1" class="tab-content">
+            <ol style="margin-left: 1.25rem;">
+              <li>Verify customer identity via 2-factor authentication code or 3 security questions.</li>
+              <li>Open Admin Portal &gt; Account Management &gt; Search Account ID.</li>
+              <li>Select "Reset Lockout Counter" and issue a temporary one-time passcode.</li>
+            </ol>
+          </div>
+          <div id="advise-1" class="tab-content">
+            <p><strong>Script:</strong> "For security purposes, I have unlocked your account and sent a single-use verification code to your registered email address."</p>
+          </div>
+          
+          <!-- Template Tab with Centered Copy Button -->
+          <div id="templates-1" class="tab-content">
+            <p><strong>Case Note Template:</strong></p>
+            <div class="template-box-wrapper">
+              <pre id="templateText-1" class="template-pre">[LOCKOUT RESET] Identity verified via SMS 2FA. Lockout cleared. Reminded caller to update password within 24 hours.</pre>
+              <button class="copy-btn" onclick="copyTemplate('templateText-1', this)">Copy Template</button>
+            </div>
+          </div>
+          
+          <!-- Documents Tab -->
+          <div id="docs-1" class="tab-content">
+            <table class="doc-table">
+              <tr>
+                <td>
+                  <span class="doc-name">SOP-Security-2026.pdf</span>
+                  <span class="doc-size">(1.2 MB)</span>
+                </td>
+                <td style="text-align: right;">
+                  <a href="#" class="download-btn" download>Download</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="doc-name">Account-Verification-Checklist.pdf</span>
+                  <span class="doc-size">(850 KB)</span>
+                </td>
+                <td style="text-align: right;">
+                  <a href="#" class="download-btn" download>Download</a>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+        </div>
+      </article>
+
+
+<!-- Procedure Item B -->
+<article class="accordion-item" data-title="Customer Information Update">
+  <button class="accordion-header">
+    <span>Customer Information Update</span>
+    <span class="accordion-icon">&#9660;</span>
+  </button>
+  <div class="accordion-body">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab(event, 'overview-2')">Overview</button>
+      <button class="tab-btn" onclick="switchTab(event, 'steps-2')">Steps</button>
+      <button class="tab-btn" onclick="switchTab(event, 'advise-2')">Advise Caller</button>
+      <button class="tab-btn" onclick="switchTab(event, 'templates-2')">Templates</button>
+      <button class="tab-btn" onclick="switchTab(event, 'docs-2')">Documents</button>
+    </div>
+
+    <div id="overview-2" class="tab-content active">
+      <p><strong>Overview:</strong> Provides guidance for updating customer contact information, including mailing addresses, phone numbers, and email addresses while maintaining account security.</p>
+    </div>
+
+    <div id="steps-2" class="tab-content">
+      <ol style="margin-left: 1.25rem;">
+        <li>Complete the required customer identity verification process.</li>
+        <li>Open Customer Management and locate the customer's account.</li>
+        <li>Review the existing contact information with the caller.</li>
+        <li>Update the requested address, phone number, or email address in the appropriate fields.</li>
+        <li>Confirm the changes and submit the update.</li>
+        <li>Document the change and any required confirmation details in the account notes.</li>
+      </ol>
+    </div>
+
+    <div id="advise-2" class="tab-content">
+      <p><strong>Script:</strong> "I can assist with updating your contact information. Once the changes have been submitted, I'll confirm which details were successfully updated on your account."</p>
+    </div>
+
+    <div id="templates-2" class="tab-content">
+      <p><strong>Case Note Template:</strong></p>
+      <div class="template-box-wrapper">
+        <pre id="templateText-2" class="template-pre">[CONTACT INFORMATION UPDATE] Identity verified. Customer requested update to [ADDRESS/PHONE/EMAIL]. Changes submitted successfully. Customer notified of update status. Date: [DATE].</pre>
+        <button class="copy-btn" onclick="copyTemplate('templateText-2', this)">Copy Template</button>
+      </div>
+    </div>
+
+    <div id="docs-2" class="tab-content">
+      <table class="doc-table">
+        <tr>
+          <td>
+            <span class="doc-name">Customer-Information-Update-SOP.pdf</span>
+            <span class="doc-size">(950 KB)</span>
+          </td>
+          <td style="text-align: right;">
+            <a href="#" class="download-btn" download>Download</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="doc-name">Contact-Verification-Checklist.pdf</span>
+            <span class="doc-size">(720 KB)</span>
+          </td>
+          <td style="text-align: right;">
+            <a href="#" class="download-btn" download>Download</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</article>
+
+
+<!-- Procedure Item C -->
+<article class="accordion-item" data-title="Billing Inquiry and Payment Review">
+  <button class="accordion-header">
+    <span>Billing Inquiry and Payment Review</span>
+    <span class="accordion-icon">&#9660;</span>
+  </button>
+  <div class="accordion-body">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab(event, 'overview-3')">Overview</button>
+      <button class="tab-btn" onclick="switchTab(event, 'steps-3')">Steps</button>
+      <button class="tab-btn" onclick="switchTab(event, 'advise-3')">Advise Caller</button>
+      <button class="tab-btn" onclick="switchTab(event, 'templates-3')">Templates</button>
+      <button class="tab-btn" onclick="switchTab(event, 'docs-3')">Documents</button>
+    </div>
+
+    <div id="overview-3" class="tab-content active">
+      <p><strong>Overview:</strong> Outlines the process for reviewing customer billing questions, researching payment history, and identifying discrepancies or outstanding balances.</p>
+    </div>
+
+    <div id="steps-3" class="tab-content">
+      <ol style="margin-left: 1.25rem;">
+        <li>Verify the customer's identity according to account security requirements.</li>
+        <li>Open the Billing and Payment History section.</li>
+        <li>Review the current balance, recent transactions, payment dates, and applicable fees.</li>
+        <li>Compare the caller's concern with the available account records.</li>
+        <li>Explain any identified charges or payment status using approved billing guidance.</li>
+        <li>Submit a billing research request or escalate unresolved discrepancies when necessary.</li>
+        <li>Document the inquiry and resolution in the customer account.</li>
+      </ol>
+    </div>
+
+    <div id="advise-3" class="tab-content">
+      <p><strong>Script:</strong> "I'd be happy to review your billing history. I'll take a look at the recent transactions and payment activity so we can better understand the balance or charge you're asking about."</p>
+    </div>
+
+    <div id="templates-3" class="tab-content">
+      <p><strong>Case Note Template:</strong></p>
+      <div class="template-box-wrapper">
+        <pre id="templateText-3" class="template-pre">[BILLING INQUIRY] Identity verified. Customer contacted support regarding [BILLING CONCERN]. Reviewed payment history and account balance. Findings: [SUMMARY]. Resolution/Next Steps: [ACTION].</pre>
+        <button class="copy-btn" onclick="copyTemplate('templateText-3', this)">Copy Template</button>
+      </div>
+    </div>
+
+    <div id="docs-3" class="tab-content">
+      <table class="doc-table">
+        <tr>
+          <td>
+            <span class="doc-name">Billing-Inquiry-Procedure.pdf</span>
+            <span class="doc-size">(1.1 MB)</span>
+          </td>
+          <td style="text-align: right;">
+            <a href="#" class="download-btn" download>Download</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="doc-name">Payment-Research-Guide.pdf</span>
+            <span class="doc-size">(800 KB)</span>
+          </td>
+          <td style="text-align: right;">
+            <a href="#" class="download-btn" download>Download</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</article>
+
+
+<!-- Procedure Item D -->
+<article class="accordion-item" data-title="Customer Complaint Resolution">
+  <button class="accordion-header">
+    <span>Customer Complaint Resolution</span>
+    <span class="accordion-icon">&#9660;</span>
+  </button>
+  <div class="accordion-body">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab(event, 'overview-4')">Overview</button>
+      <button class="tab-btn" onclick="switchTab(event, 'steps-4')">Steps</button>
+      <button class="tab-btn" onclick="switchTab(event, 'advise-4')">Advise Caller</button>
+      <button class="tab-btn" onclick="switchTab(event, 'templates-4')">Templates</button>
+      <button class="tab-btn" onclick="switchTab(event, 'docs-4')">Documents</button>
+    </div>
+
+    <div id="overview-4" class="tab-content active">
+      <p><strong>Overview:</strong> Establishes a consistent approach for receiving, documenting, researching, and resolving customer complaints while maintaining professionalism and following escalation requirements.</p>
+    </div>
+
+    <div id="steps-4" class="tab-content">
+      <ol style="margin-left: 1.25rem;">
+        <li>Allow the customer to explain the concern without interruption.</li>
+        <li>Acknowledge the concern and clarify the issue being reported.</li>
+        <li>Verify customer identity before accessing account-specific information.</li>
+        <li>Review relevant account history, previous interactions, and supporting documentation.</li>
+        <li>Determine whether the issue can be resolved during the initial interaction.</li>
+        <li>Escalate complaints requiring supervisor review or specialized investigation.</li>
+        <li>Provide the customer with the expected follow-up process and applicable timeframe.</li>
+        <li>Record the complaint details, actions taken, and resolution status.</li>
+      </ol>
+    </div>
+
+    <div id="advise-4" class="tab-content">
+      <p><strong>Script:</strong> "I appreciate you bringing this concern to our attention. I want to make sure I understand what happened so I can document the issue accurately and help determine the appropriate next steps."</p>
+    </div>
+
+    <div id="templates-4" class="tab-content">
+      <p><strong>Case Note Template:</strong></p>
+      <div class="template-box-wrapper">
+        <pre id="templateText-4" class="template-pre">[CUSTOMER COMPLAINT] Customer reported concern regarding [ISSUE]. Details documented: [SUMMARY]. Research completed: [FINDINGS]. Action taken: [ACTION]. Escalation status: [STATUS]. Follow-up required: [YES/NO].</pre>
+        <button class="copy-btn" onclick="copyTemplate('templateText-4', this)">Copy Template</button>
+      </div>
+    </div>
+
+    <div id="docs-4" class="tab-content">
+      <table class="doc-table">
+        <tr>
+          <td>
+            <span class="doc-name">Customer-Complaint-Handling-SOP.pdf</span>
+            <span class="doc-size">(1.3 MB)</span>
+          </td>
+          <td style="text-align: right;">
+            <a href="#" class="download-btn" download>Download</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="doc-name">Complaint-Escalation-Guide.pdf</span>
+            <span class="doc-size">(650 KB)</span>
+          </td>
+          <td style="text-align: right;">
+            <a href="#" class="download-btn" download>Download</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</article>
+
+
+<!-- Procedure Item E -->
+<article class="accordion-item" data-title="Service Request and Follow-Up">
+  <button class="accordion-header">
+    <span>Service Request and Follow-Up</span>
+    <span class="accordion-icon">&#9660;</span>
+  </button>
+  <div class="accordion-body">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab(event, 'overview-5')">Overview</button>
+      <button class="tab-btn" onclick="switchTab(event, 'steps-5')">Steps</button>
+      <button class="tab-btn" onclick="switchTab(event, 'advise-5')">Advise Caller</button>
+      <button class="tab-btn" onclick="switchTab(event, 'templates-5')">Templates</button>
+      <button class="tab-btn" onclick="switchTab(event, 'docs-5')">Documents</button>
+    </div>
+
+    <div id="overview-5" class="tab-content active">
+      <p><strong>Overview:</strong> Provides guidance for creating, tracking, and following up on customer service requests that require additional processing or action from another department.</p>
+    </div>
+
+    <div id="steps-5" class="tab-content">
+      <ol style="margin-left: 1.25rem;">
+        <li>Verify customer identity and confirm the requested service.</li>
+        <li>Review the account to determine whether the request can be completed during the current interaction.</li>
+        <li>Identify the appropriate service request category and responsible department.</li>
+        <li>Create a request with a clear description of the customer's needs.</li>
+        <li>Attach supporting documentation when required and permitted.</li>
+        <li>Provide the customer with a reference or tracking number when available.</li>
+        <li>Document the request and communicate the expected follow-up process.</li>
+        <li>Monitor the request according to established follow-up procedures.</li>
+      </ol>
+    </div>
+
+    <div id="advise-5" class="tab-content">
+      <p><strong>Script:</strong> "I've documented your request and routed it to the appropriate team for review. I'll provide the available reference information and explain what you can expect next."</p>
+    </div>
+
+    <div id="templates-5" class="tab-content">
+      <p><strong>Case Note Template:</strong></p>
+      <div class="template-box-wrapper">
+        <pre id="templateText-5" class="template-pre">[SERVICE REQUEST] Customer requested [SERVICE]. Request ID: [REFERENCE NUMBER]. Assigned department: [DEPARTMENT]. Supporting information: [DETAILS]. Follow-up expectations communicated. Current status: [STATUS].</pre>
+        <button class="copy-btn" onclick="copyTemplate('templateText-5', this)">Copy Template</button>
+      </div>
+    </div>
+
+    <div id="docs-5" class="tab-content">
+      <table class="doc-table">
+        <tr>
+          <td>
+            <span class="doc-name">Service-Request-Processing-SOP.pdf</span>
+            <span class="doc-size">(900 KB)</span>
+          </td>
+          <td style="text-align: right;">
+            <a href="#" class="download-btn" download>Download</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="doc-name">Request-Tracking-Guide.pdf</span>
+            <span class="doc-size">(580 KB)</span>
+          </td>
+          <td style="text-align: right;">
+            <a href="#" class="download-btn" download>Download</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</article>
+
+
+<!-- Procedure Item F -->
+<article class="accordion-item" data-title="Identity Verification and Account Access">
+  <button class="accordion-header">
+    <span>Identity Verification and Account Access</span>
+    <span class="accordion-icon">&#9660;</span>
+  </button>
+  <div class="accordion-body">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab(event, 'overview-6')">Overview</button>
+      <button class="tab-btn" onclick="switchTab(event, 'steps-6')">Steps</button>
+      <button class="tab-btn" onclick="switchTab(event, 'advise-6')">Advise Caller</button>
+      <button class="tab-btn" onclick="switchTab(event, 'templates-6')">Templates</button>
+      <button class="tab-btn" onclick="switchTab(event, 'docs-6')">Documents</button>
+    </div>
+
+    <div id="overview-6" class="tab-content active">
+      <p><strong>Overview:</strong> Describes the standard process for verifying a customer's identity before discussing confidential account information or completing account-related transactions.</p>
+    </div>
+
+    <div id="steps-6" class="tab-content">
+      <ol style="margin-left: 1.25rem;">
+        <li>Determine the type of account inquiry or transaction requested.</li>
+        <li>Follow the organization's approved identity verification requirements for that interaction.</li>
+        <li>Validate the required identifying information using authorized systems.</li>
+        <li>Confirm whether the verification requirements have been successfully satisfied.</li>
+        <li>If verification fails, do not disclose protected account information or proceed with restricted transactions.</li>
+        <li>Explain the available alternative verification or assistance process.</li>
+        <li>Escalate suspected identity concerns or potential unauthorized access according to security procedures.</li>
+        <li>Document the verification outcome and any actions taken.</li>
+      </ol>
+    </div>
+
+    <div id="advise-6" class="tab-content">
+      <p><strong>Script:</strong> "Before I access or discuss your account information, I need to complete our required identity verification process. This helps protect your personal information and account security."</p>
+    </div>
+
+    <div id="templates-6" class="tab-content">
+      <p><strong>Case Note Template:</strong></p>
+      <div class="template-box-wrapper">
+        <pre id="templateText-6" class="template-pre">[IDENTITY VERIFICATION] Verification attempted for customer interaction. Verification status: [SUCCESSFUL/UNSUCCESSFUL]. Approved verification process followed. Access decision: [AUTHORIZED/RESTRICTED]. Additional action: [DETAILS].</pre>
+        <button class="copy-btn" onclick="copyTemplate('templateText-6', this)">Copy Template</button>
+      </div>
+    </div>
+
+    <div id="docs-6" class="tab-content">
+      <table class="doc-table">
+        <tr>
+          <td>
+            <span class="doc-name">Identity-Verification-Policy.pdf</span>
+            <span class="doc-size">(1.0 MB)</span>
+          </td>
+          <td style="text-align: right;">
+            <a href="#" class="download-btn" download>Download</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="doc-name">Account-Security-Reference.pdf</span>
+            <span class="doc-size">(750 KB)</span>
+          </td>
+          <td style="text-align: right;">
+            <a href="#" class="download-btn" download>Download</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</article>
+
+
+    </main>
+  </div>
+
+  <script>
+    // Accordion Dropdown Logic
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.parentElement;
+        item.classList.toggle('active');
+        
+        const body = item.querySelector('.accordion-body');
+        if (body.style.display === 'block') {
+          body.style.display = 'none';
+        } else {
+          body.style.display = 'block';
+        }
+      });
+    });
+
+    // Tab Switching Logic
+    function switchTab(event, tabId) {
+      const body = event.target.closest('.accordion-body');
+      
+      body.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      body.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      
+      event.target.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    // Copy Template Functionality
+    function copyTemplate(elementId, btnElement) {
+      const textToCopy = document.getElementById(elementId).innerText;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = btnElement.innerText;
+        btnElement.innerText = "Copied!";
+        btnElement.style.backgroundColor = "#28a745"; // Success green color
+        
+        setTimeout(() => {
+          btnElement.innerText = originalText;
+          btnElement.style.backgroundColor = ""; // Revert back to original theme color
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+  </script>
+
+</body>
+</html>
