@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Alphabetical call center procedure library with searchable agent workflows.">
+<title>Call Center Standard Operating Procedures | A–Z</title>
+<style>
+:root{--primary-color:#004085;--secondary-color:#007bff;--accent-color:#e9ecef;--text-dark:#212529;--text-muted:#6c757d;--border-color:#dee2e6;--white:#fff;--font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-family);background:#f8f9fa;color:var(--text-dark);line-height:1.55}
+.banner{background:var(--primary-color);color:var(--white);padding:1.35rem 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.banner h1{font-size:1.4rem;font-weight:650}.banner span{font-size:.9rem;opacity:.9}
+.navbar{background:#1a252f;display:flex;flex-wrap:wrap;padding:0 1.25rem}
+.navbar a{color:var(--white);text-decoration:none;padding:.85rem 1rem;display:inline-block;font-size:.94rem}
+.navbar a:hover,.navbar a.active{background:var(--secondary-color)}
+.container{max-width:1100px;margin:2rem auto;padding:0 1rem 3rem}
+.page-intro{margin-bottom:1.25rem}.page-intro h2{color:var(--primary-color);font-size:1.55rem;margin-bottom:.3rem}.page-intro p{color:var(--text-muted);max-width:780px}
+.notice{background:#fff8e1;border:1px solid #ffe08a;border-left:4px solid #d39e00;border-radius:5px;padding:.85rem 1rem;margin:1rem 0 1.25rem;font-size:.9rem}
+.controls-panel{background:var(--white);padding:1.25rem;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.05);margin-bottom:1.5rem}
+.search-box{width:100%;padding:.75rem 1rem;font-size:1rem;border:1px solid var(--border-color);border-radius:4px;margin-bottom:1rem;outline:none}
+.search-box:focus{border-color:var(--secondary-color);box-shadow:0 0 0 3px rgba(0,123,255,.18)}
+.filter-label{display:block;font-size:.85rem;font-weight:650;color:var(--text-muted);margin-bottom:.5rem}
+.alpha-filter{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:.35rem}
+.alpha-btn{border:1px solid var(--border-color);background:var(--white);color:var(--primary-color);padding:.45rem .3rem;border-radius:4px;font-weight:650;cursor:pointer}
+.alpha-btn:hover,.alpha-btn.active{background:var(--primary-color);color:var(--white);border-color:var(--primary-color)}
+.results-count{color:var(--text-muted);font-size:.88rem;margin:0 0 .75rem .1rem}
+.accordion-item{background:var(--white);border:1px solid var(--border-color);border-radius:6px;margin-bottom:.75rem;overflow:hidden}
+.accordion-header{width:100%;text-align:left;background:var(--white);border:0;padding:1rem 1.25rem;font-size:1.05rem;font-weight:650;color:var(--primary-color);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.accordion-header:hover{background:var(--accent-color)}.accordion-icon{transition:transform .25s;flex:0 0 auto}.accordion-item.active .accordion-icon{transform:rotate(180deg)}
+.letter-tag{display:inline-flex;align-items:center;justify-content:center;background:#eaf2fb;color:var(--primary-color);border-radius:4px;width:1.8rem;height:1.8rem;margin-right:.7rem;font-size:.9rem}
+.accordion-body{display:none;padding:1.25rem;border-top:1px solid var(--border-color);background:#fafafa}.accordion-item.active .accordion-body{display:block}
+.tab-buttons{display:flex;gap:.35rem;border-bottom:2px solid var(--border-color);margin-bottom:1rem;overflow-x:auto}
+.tab-btn{background:none;border:0;padding:.65rem .9rem;font-size:.92rem;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tab-btn:hover{color:var(--primary-color)}.tab-btn.active{color:var(--secondary-color);border-bottom-color:var(--secondary-color)}
+.tab-content{display:none;background:var(--white);padding:1rem;border-radius:4px;border:1px solid var(--border-color)}
+.tab-content.active{display:block}.tab-content h3{font-size:1rem;color:var(--primary-color);margin-bottom:.55rem}
+.tab-content p+p{margin-top:.65rem}.tab-content ol,.tab-content ul{margin-left:1.35rem}.tab-content li{margin:.45rem 0;padding-left:.15rem}
+.script-box{background:#f2f7fc;border-left:4px solid var(--secondary-color);padding:.9rem 1rem;border-radius:3px}
+.template-box-wrapper{margin-top:.5rem;display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+.template-pre{width:100%;background:#f4f4f4;padding:.85rem;border-radius:4px;border:1px solid var(--border-color);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+.copy-btn{background:var(--secondary-color);color:var(--white);border:0;padding:.5rem 1rem;border-radius:4px;font-size:.9rem;font-weight:550;cursor:pointer}
+.copy-btn:hover{background:var(--primary-color)}.placeholder-label{color:var(--text-muted);font-size:.82rem;font-style:italic;margin-top:.7rem}
+.empty-state{display:none;background:white;border:1px solid var(--border-color);border-radius:6px;padding:1.5rem;color:var(--text-muted);text-align:center}
+footer{text-align:center;color:var(--text-muted);font-size:.82rem;padding:1.5rem 1rem}
+@media(max-width:700px){.alpha-filter{grid-template-columns:repeat(7,minmax(0,1fr))}.banner{padding:1rem;align-items:flex-start;flex-direction:column}.navbar{padding:0 .35rem}.navbar a{padding:.75rem .65rem;font-size:.85rem}.container{margin-top:1.25rem}.accordion-body{padding:.8rem}.tab-btn{padding:.6rem .7rem}}
+</style>
+</head>
+<body>
+<header class="banner"><h1>Apex Global Services | Call Center Portal</h1><span>Agent Resource Center</span></header>
+<nav class="navbar" aria-label="Main navigation">
+<a href="#" class="active" aria-current="page">Procedures</a><a href="#">Call Scripts</a><a href="#">Knowledge Base</a><a href="#">Escalations</a><a href="#">System Status</a>
+</nav>
+<div class="container">
+<section class="page-intro"><h2>Standard Operating Procedures A–Z</h2><p>Search the procedure library or select a letter to browse common customer-service workflows. Each procedure includes an overview, handling steps, suggested caller language, a case-note template, and related reference materials.</p></section>
+<div class="notice"><strong>Demonstration content:</strong> These are illustrative portfolio workflows, not official company policies. Always follow your organization’s current verification, privacy, compliance, payment-security, and escalation requirements.</div>
+<section class="controls-panel" aria-label="Procedure search and filters">
+<label class="filter-label" for="searchInput">Search procedures</label>
+<input type="search" id="searchInput" class="search-box" placeholder="Search by procedure title, keyword, or topic..." autocomplete="off">
+<span class="filter-label">Browse by first letter</span><div class="alpha-filter" id="alphaFilter"></div>
+</section>
+<p class="results-count" id="resultsCount" aria-live="polite">Showing 26 procedures</p>
+<main id="procedureList">
+
+      <article class="accordion-item" data-title="Account Access and Lockout Resolution" data-keywords="password, login, sign-in, credentials, locked account">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">A</span>Account Access and Lockout Resolution</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Account Access and Lockout Resolution sections">
+            <button class="tab-btn active" type="button" data-tab="overview-1">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-1">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-1">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-1">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-1">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-1"><h3>Purpose</h3><p>Help a caller regain access through the approved account recovery process.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-1"><h3>Procedure steps</h3><ol><li>Confirm the caller’s request and complete the approved identity check.</li><li>Determine whether the account is locked, credentials are forgotten, or the system is unavailable.</li><li>Use the approved reset or unlock workflow</li><li>never ask for a password.</li><li>Explain any required password-reset or multifactor-authentication steps.</li><li>Confirm the caller can sign in, or document and route the unresolved issue.</li></ol></section>
+          <section class="tab-content" id="advise-1"><h3>Suggested caller language</h3><div class="script-box">“I can help you work through the approved account recovery steps. I will never ask you to tell me your password.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-1"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-1">Account access case note: caller verified using approved process; issue type; troubleshooting completed; reset/unlock action; outcome; follow-up required.</pre><button class="copy-btn" type="button" data-copy="template-1">Copy template</button></div></section>
+          <section class="tab-content" id="docs-1"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Billing Inquiry and Balance Review" data-keywords="bill, balance, invoice, charge, statement, due date">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">B</span>Billing Inquiry and Balance Review</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Billing Inquiry and Balance Review sections">
+            <button class="tab-btn active" type="button" data-tab="overview-2">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-2">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-2">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-2">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-2">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-2"><h3>Purpose</h3><p>Help callers understand a billing question using the account’s available records.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-2"><h3>Procedure steps</h3><ol><li>Verify the caller and locate the correct account.</li><li>Confirm the billing period, amount, and specific question.</li><li>Review posted transactions, adjustments, and applicable dates.</li><li>Explain only what is supported by the account record and approved guidance.</li><li>If a discrepancy remains, create a billing case and explain the next step.</li></ol></section>
+          <section class="tab-content" id="advise-2"><h3>Suggested caller language</h3><div class="script-box">“I can review the billing details available on your account and explain what I find.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-2"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-2">Billing note: billing period; amount questioned; records reviewed; explanation provided; discrepancy; case/reference number.</pre><button class="copy-btn" type="button" data-copy="template-2">Copy template</button></div></section>
+          <section class="tab-content" id="docs-2"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Customer Information Update" data-keywords="address, phone, email, contact, profile, mailing">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">C</span>Customer Information Update</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Customer Information Update sections">
+            <button class="tab-btn active" type="button" data-tab="overview-3">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-3">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-3">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-3">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-3">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-3"><h3>Purpose</h3><p>Process an authorized update to customer contact information.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-3"><h3>Procedure steps</h3><ol><li>Complete the required identity and authorization checks.</li><li>Confirm which information the caller wants changed.</li><li>Repeat the new information back for accuracy.</li><li>Update the approved system fields.</li><li>Confirm the effective date and whether any additional confirmation is required.</li></ol></section>
+          <section class="tab-content" id="advise-3"><h3>Suggested caller language</h3><div class="script-box">“I’ll repeat the information back before submitting the update so we can check it for accuracy.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-3"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-3">Update note: fields changed; prior/new information handled per privacy policy; verification completed; effective date; confirmation provided.</pre><button class="copy-btn" type="button" data-copy="template-3">Copy template</button></div></section>
+          <section class="tab-content" id="docs-3"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Documentation and Case Note Completion" data-keywords="case note, documentation, record, interaction, notes">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">D</span>Documentation and Case Note Completion</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Documentation and Case Note Completion sections">
+            <button class="tab-btn active" type="button" data-tab="overview-4">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-4">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-4">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-4">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-4">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-4"><h3>Purpose</h3><p>Create a clear, factual record of the customer interaction.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-4"><h3>Procedure steps</h3><ol><li>Document the reason for contact in neutral language.</li><li>Record verification status without including sensitive authentication data.</li><li>Summarize relevant facts, actions, and explanations.</li><li>Record the outcome, case number, and any promised follow-up.</li><li>Review the note for accuracy before saving.</li></ol></section>
+          <section class="tab-content" id="advise-4"><h3>Suggested caller language</h3><div class="script-box">“I’m adding a summary of what we discussed and the next steps to your service record.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-4"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-4">Case note: contact reason; verification status; facts confirmed; actions taken; outcome; owner; due date; reference number.</pre><button class="copy-btn" type="button" data-copy="template-4">Copy template</button></div></section>
+          <section class="tab-content" id="docs-4"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Escalation and Supervisor Assistance" data-keywords="escalation, supervisor, complex, complaint, urgent, exception">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">E</span>Escalation and Supervisor Assistance</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Escalation and Supervisor Assistance sections">
+            <button class="tab-btn active" type="button" data-tab="overview-5">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-5">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-5">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-5">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-5">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-5"><h3>Purpose</h3><p>Route an issue that cannot be resolved within the agent’s authority.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-5"><h3>Procedure steps</h3><ol><li>Identify why escalation is needed and check applicable criteria.</li><li>Explain the escalation path and expected next step.</li><li>Gather relevant facts and prior troubleshooting.</li><li>Contact the authorized team or supervisor using the approved channel.</li><li>Document the handoff, owner, priority, and any callback commitment.</li></ol></section>
+          <section class="tab-content" id="advise-5"><h3>Suggested caller language</h3><div class="script-box">“This needs additional review, so I’m routing the details to the appropriate team. I’ll explain what happens next.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-5"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-5">Escalation note: issue; reason for escalation; actions already taken; priority rationale; receiving team; owner; customer expectation.</pre><button class="copy-btn" type="button" data-copy="template-5">Copy template</button></div></section>
+          <section class="tab-content" id="docs-5"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Follow-Up and Open Case Review" data-keywords="follow-up, pending, callback, open case, status, tracking">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">F</span>Follow-Up and Open Case Review</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Follow-Up and Open Case Review sections">
+            <button class="tab-btn active" type="button" data-tab="overview-6">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-6">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-6">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-6">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-6">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-6"><h3>Purpose</h3><p>Review an existing case and provide an accurate status update.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-6"><h3>Procedure steps</h3><ol><li>Verify the caller and locate the case using approved identifiers.</li><li>Review the latest status, notes, and assigned owner.</li><li>Check whether the case is within its stated service timeframe.</li><li>Share the approved status without speculating.</li><li>If overdue or blocked, follow the escalation path and record the next update commitment.</li></ol></section>
+          <section class="tab-content" id="advise-6"><h3>Suggested caller language</h3><div class="script-box">“I’ll review the latest case notes and share the status currently recorded.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-6"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-6">Follow-up note: case ID; current status; last action; owner; blocker; next action; next update date/time if authorized.</pre><button class="copy-btn" type="button" data-copy="template-6">Copy template</button></div></section>
+          <section class="tab-content" id="docs-6"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="General Product or Service Inquiry" data-keywords="general inquiry, information, product, service, question, eligibility">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">G</span>General Product or Service Inquiry</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="General Product or Service Inquiry sections">
+            <button class="tab-btn active" type="button" data-tab="overview-7">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-7">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-7">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-7">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-7">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-7"><h3>Purpose</h3><p>Respond to a general question using approved knowledge resources.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-7"><h3>Procedure steps</h3><ol><li>Clarify the caller’s question and intended outcome.</li><li>Search the current approved knowledge base.</li><li>Check effective dates, audience, and any applicable conditions.</li><li>Explain the information in plain language without making unsupported promises.</li><li>Record the inquiry and refer complex or account-specific questions appropriately.</li></ol></section>
+          <section class="tab-content" id="advise-7"><h3>Suggested caller language</h3><div class="script-box">“I’ll check the current reference information so I can give you an accurate answer.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-7"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-7">Inquiry note: topic; knowledge article/reference; version or effective date; information provided; unresolved question; referral.</pre><button class="copy-btn" type="button" data-copy="template-7">Copy template</button></div></section>
+          <section class="tab-content" id="docs-7"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Warm Handoff to Another Department" data-keywords="transfer, warm transfer, department, handoff, routing, specialist">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">H</span>Warm Handoff to Another Department</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Warm Handoff to Another Department sections">
+            <button class="tab-btn active" type="button" data-tab="overview-8">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-8">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-8">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-8">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-8">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-8"><h3>Purpose</h3><p>Transfer a caller while minimizing repetition and loss of context.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-8"><h3>Procedure steps</h3><ol><li>Confirm the reason for transfer and identify the correct destination.</li><li>Explain why another team is better suited to help.</li><li>Ask permission before placing the caller on hold.</li><li>Contact the receiving team and summarize the issue using minimum necessary information.</li><li>Confirm the receiving party accepts the handoff, then introduce the caller and document the transfer.</li></ol></section>
+          <section class="tab-content" id="advise-8"><h3>Suggested caller language</h3><div class="script-box">“I’ll connect with the appropriate team first and briefly explain the reason for your call so you don’t have to start over.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-8"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-8">Handoff note: transfer reason; destination; receiving representative/team; summary shared; caller consent; transfer result.</pre><button class="copy-btn" type="button" data-copy="template-8">Copy template</button></div></section>
+          <section class="tab-content" id="docs-8"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Identity Verification and Authorization" data-keywords="identity, verification, authenticate, authorized, privacy, security">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">I</span>Identity Verification and Authorization</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Identity Verification and Authorization sections">
+            <button class="tab-btn active" type="button" data-tab="overview-9">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-9">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-9">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-9">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-9">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-9"><h3>Purpose</h3><p>Complete required identity and authorization checks before discussing protected account details.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-9"><h3>Procedure steps</h3><ol><li>Follow the organization’s approved verification checklist.</li><li>Use only approved questions or authentication methods.</li><li>Do not disclose answers, bypass failed checks, or request passwords.</li><li>If verification fails, stop access to protected information and follow the designated process.</li><li>Record verification outcome without recording secret answers or unnecessary sensitive data.</li></ol></section>
+          <section class="tab-content" id="advise-9"><h3>Suggested caller language</h3><div class="script-box">“Before discussing account-specific details, I need to complete the required security checks.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-9"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-9">Verification note: approved process used; pass/fail outcome; any authorized representative status; restriction or next step. Do not record secret answers.</pre><button class="copy-btn" type="button" data-copy="template-9">Copy template</button></div></section>
+          <section class="tab-content" id="docs-9"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Job Aid and Knowledge Article Lookup" data-keywords="job aid, knowledge article, search, procedure, reference, help">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">J</span>Job Aid and Knowledge Article Lookup</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Job Aid and Knowledge Article Lookup sections">
+            <button class="tab-btn active" type="button" data-tab="overview-10">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-10">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-10">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-10">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-10">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-10"><h3>Purpose</h3><p>Find and apply the current job aid or knowledge article relevant to a caller’s question.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-10"><h3>Procedure steps</h3><ol><li>Identify the task or question and useful search terms.</li><li>Search the approved knowledge repository.</li><li>Check article status, owner, and effective date.</li><li>Follow the documented steps and linked cautions.</li><li>If content is missing or unclear, use the approved escalation or feedback process and flag the article for review.</li></ol></section>
+          <section class="tab-content" id="advise-10"><h3>Suggested caller language</h3><div class="script-box">“I’m checking the current job aid so I can follow the documented process.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-10"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-10">Knowledge lookup note: search topic; article title/ID; version/effective date; guidance used; content gap reported.</pre><button class="copy-btn" type="button" data-copy="template-10">Copy template</button></div></section>
+          <section class="tab-content" id="docs-10"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Knowledge Base Feedback and Content Correction" data-keywords="knowledge base, article feedback, outdated, correction, content gap">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">K</span>Knowledge Base Feedback and Content Correction</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Knowledge Base Feedback and Content Correction sections">
+            <button class="tab-btn active" type="button" data-tab="overview-11">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-11">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-11">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-11">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-11">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-11"><h3>Purpose</h3><p>Report inaccurate, outdated, or missing knowledge content.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-11"><h3>Procedure steps</h3><ol><li>Capture the article title, ID, and location.</li><li>Describe the unclear, inaccurate, or missing information with an example.</li><li>Do not independently change controlled content unless authorized.</li><li>Submit feedback through the approved content-owner channel.</li><li>Record the feedback reference and use an approved alternative until reviewed.</li></ol></section>
+          <section class="tab-content" id="advise-11"><h3>Suggested caller language</h3><div class="script-box">“Thank you for pointing that out. I’ll submit the article for review and follow the approved guidance in the meantime.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-11"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-11">Content feedback: article ID/title; issue type; specific section; suggested clarification; impact; date submitted; tracking reference.</pre><button class="copy-btn" type="button" data-copy="template-11">Copy template</button></div></section>
+          <section class="tab-content" id="docs-11"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Lost Connection and Call Reconnection" data-keywords="dropped call, disconnect, reconnect, callback, interrupted">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">L</span>Lost Connection and Call Reconnection</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Lost Connection and Call Reconnection sections">
+            <button class="tab-btn active" type="button" data-tab="overview-12">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-12">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-12">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-12">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-12">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-12"><h3>Purpose</h3><p>Handle an interrupted interaction consistently and protect customer privacy.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-12"><h3>Procedure steps</h3><ol><li>If the call drops, follow the approved outbound reconnect policy.</li><li>Use only authorized contact details and systems.</li><li>Reconfirm identity before discussing account-specific information.</li><li>Summarize where the interaction stopped and ask whether the caller wishes to continue.</li><li>If reconnection is unsuccessful, document the attempt and next available channel.</li></ol></section>
+          <section class="tab-content" id="advise-12"><h3>Suggested caller language</h3><div class="script-box">“It looks like we were disconnected. I’ll follow the approved reconnect process and verify your information before continuing.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-12"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-12">Reconnect note: time of interruption; reason if known; contact attempt; verification on reconnect; status; next step.</pre><button class="copy-btn" type="button" data-copy="template-12">Copy template</button></div></section>
+          <section class="tab-content" id="docs-12"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Misrouted Call and Department Routing" data-keywords="misrouted, wrong department, routing, redirect, department">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">M</span>Misrouted Call and Department Routing</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Misrouted Call and Department Routing sections">
+            <button class="tab-btn active" type="button" data-tab="overview-13">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-13">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-13">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-13">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-13">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-13"><h3>Purpose</h3><p>Identify the correct destination and route the caller efficiently.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-13"><h3>Procedure steps</h3><ol><li>Clarify the reason for contact.</li><li>Check the current routing directory or knowledge article.</li><li>Explain the correct destination and why it is appropriate.</li><li>Use a warm handoff when available and permitted.</li><li>If the destination is unavailable, explain the approved alternative and document the outcome.</li></ol></section>
+          <section class="tab-content" id="advise-13"><h3>Suggested caller language</h3><div class="script-box">“I can help get you to the team that handles this type of request.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-13"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-13">Routing note: caller need; destination selected; directory/reference checked; warm transfer offered; result.</pre><button class="copy-btn" type="button" data-copy="template-13">Copy template</button></div></section>
+          <section class="tab-content" id="docs-13"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="New Service Request Intake" data-keywords="new request, service request, intake, ticket, submission">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">N</span>New Service Request Intake</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="New Service Request Intake sections">
+            <button class="tab-btn active" type="button" data-tab="overview-14">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-14">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-14">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-14">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-14">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-14"><h3>Purpose</h3><p>Capture the information required to open a new service request.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-14"><h3>Procedure steps</h3><ol><li>Clarify the requested outcome and urgency.</li><li>Complete verification and authorization steps as required.</li><li>Collect only the information needed to process the request.</li><li>Check for duplicate or related open requests.</li><li>Create the request, confirm the reference number, and explain expected next steps.</li></ol></section>
+          <section class="tab-content" id="advise-14"><h3>Suggested caller language</h3><div class="script-box">“I’ll capture the details needed to submit your request and provide the reference number.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-14"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-14">Request note: request type; required details captured; authorization; duplicate check; request ID; owner; next step.</pre><button class="copy-btn" type="button" data-copy="template-14">Copy template</button></div></section>
+          <section class="tab-content" id="docs-14"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Order or Application Status Review" data-keywords="order, application, submission, status, processing, pending">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">O</span>Order or Application Status Review</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Order or Application Status Review sections">
+            <button class="tab-btn active" type="button" data-tab="overview-15">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-15">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-15">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-15">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-15">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-15"><h3>Purpose</h3><p>Provide an accurate update on an order or application.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-15"><h3>Procedure steps</h3><ol><li>Verify the caller and locate the correct order or application.</li><li>Confirm the status and last recorded activity.</li><li>Check for outstanding requirements or documented holds.</li><li>Explain only confirmed status information and any available actions.</li><li>Document the inquiry and route exceptions to the responsible team.</li></ol></section>
+          <section class="tab-content" id="advise-15"><h3>Suggested caller language</h3><div class="script-box">“I’ll review the status currently recorded and check whether any action is still needed.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-15"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-15">Status note: order/application ID; current status; last activity; outstanding items; information shared; referral.</pre><button class="copy-btn" type="button" data-copy="template-15">Copy template</button></div></section>
+          <section class="tab-content" id="docs-15"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Payment Processing and Payment Issue Review" data-keywords="payment, transaction, processing, failed, receipt, payment method">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">P</span>Payment Processing and Payment Issue Review</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Payment Processing and Payment Issue Review sections">
+            <button class="tab-btn active" type="button" data-tab="overview-16">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-16">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-16">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-16">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-16">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-16"><h3>Purpose</h3><p>Assist with a payment question using approved payment procedures.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-16"><h3>Procedure steps</h3><ol><li>Complete required verification and confirm the payment being discussed.</li><li>Use only approved payment channels and never record full payment credentials in notes.</li><li>Review transaction status and reference details available to the agent.</li><li>Follow the approved process for pending, declined, duplicate, or unrecognized transactions.</li><li>Provide a confirmation or route the issue to the authorized payment team.</li></ol></section>
+          <section class="tab-content" id="advise-16"><h3>Suggested caller language</h3><div class="script-box">“For your security, I can only take or review payment information through the approved secure process.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-16"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-16">Payment note: transaction reference; date/amount as permitted; status; issue category; approved action; referral. Never record full card or bank credentials.</pre><button class="copy-btn" type="button" data-copy="template-16">Copy template</button></div></section>
+          <section class="tab-content" id="docs-16"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Quality Review and Interaction Correction" data-keywords="quality, review, audit, interaction, correction, feedback">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">Q</span>Quality Review and Interaction Correction</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Quality Review and Interaction Correction sections">
+            <button class="tab-btn active" type="button" data-tab="overview-17">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-17">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-17">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-17">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-17">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-17"><h3>Purpose</h3><p>Review an interaction or record for accuracy and identify corrective action.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-17"><h3>Procedure steps</h3><ol><li>Locate the interaction using approved reference details.</li><li>Review the applicable quality criteria and current procedure.</li><li>Separate confirmed facts from interpretation.</li><li>Identify any documentation or process gap.</li><li>Submit coaching or correction through the approved channel and record completion.</li></ol></section>
+          <section class="tab-content" id="advise-17"><h3>Suggested caller language</h3><div class="script-box">“I’m reviewing the interaction against the current process so any correction is handled consistently.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-17"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-17">Quality note: interaction ID; criteria reviewed; finding; supporting facts; corrective action; owner; completion date.</pre><button class="copy-btn" type="button" data-copy="template-17">Copy template</button></div></section>
+          <section class="tab-content" id="docs-17"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Refund or Credit Request Intake" data-keywords="refund, credit, adjustment, reimbursement, request">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">R</span>Refund or Credit Request Intake</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Refund or Credit Request Intake sections">
+            <button class="tab-btn active" type="button" data-tab="overview-18">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-18">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-18">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-18">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-18">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-18"><h3>Purpose</h3><p>Capture and route a refund or credit request without promising an outcome.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-18"><h3>Procedure steps</h3><ol><li>Verify the caller and locate the relevant transaction or account record.</li><li>Clarify the reason and requested resolution.</li><li>Check the current policy and the agent’s authorization limits.</li><li>Submit or route the request to the authorized decision-maker.</li><li>Explain review steps and avoid guaranteeing approval or timing unless documented.</li></ol></section>
+          <section class="tab-content" id="advise-18"><h3>Suggested caller language</h3><div class="script-box">“I can record your request and explain the review process, but the authorized team determines the outcome.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-18"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-18">Refund note: transaction reference; request reason; amount if permitted; policy/reference checked; submission ID; decision owner; next step.</pre><button class="copy-btn" type="button" data-copy="template-18">Copy template</button></div></section>
+          <section class="tab-content" id="docs-18"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Service Complaint and Resolution" data-keywords="complaint, dissatisfaction, service issue, resolution, concern">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">S</span>Service Complaint and Resolution</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Service Complaint and Resolution sections">
+            <button class="tab-btn active" type="button" data-tab="overview-19">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-19">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-19">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-19">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-19">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-19"><h3>Purpose</h3><p>Acknowledge a complaint, understand the concern, and work toward an appropriate resolution.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-19"><h3>Procedure steps</h3><ol><li>Allow the caller to explain without interruption and acknowledge the concern.</li><li>Clarify the desired outcome and key facts.</li><li>Review relevant history and applicable procedures.</li><li>Resolve within authority or escalate using the complaint process.</li><li>Summarize agreed actions, owners, and follow-up expectations.</li></ol></section>
+          <section class="tab-content" id="advise-19"><h3>Suggested caller language</h3><div class="script-box">“I understand why this is frustrating. Let me make sure I have the concern and the outcome you’re looking for correct.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-19"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-19">Complaint note: concern in caller’s words where appropriate; facts; prior history; action offered; escalation; agreed follow-up.</pre><button class="copy-btn" type="button" data-copy="template-19">Copy template</button></div></section>
+          <section class="tab-content" id="docs-19"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Technical Issue and System Access Troubleshooting" data-keywords="technical issue, system, browser, access, error, outage">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">T</span>Technical Issue and System Access Troubleshooting</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Technical Issue and System Access Troubleshooting sections">
+            <button class="tab-btn active" type="button" data-tab="overview-20">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-20">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-20">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-20">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-20">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-20"><h3>Purpose</h3><p>Perform basic approved troubleshooting and route unresolved technical issues.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-20"><h3>Procedure steps</h3><ol><li>Identify the affected system, error message, and scope.</li><li>Check the approved status page or known-issue guidance.</li><li>Use only authorized troubleshooting steps.</li><li>Do not change security settings or access controls outside your role.</li><li>Create a technical ticket with reproducible details and route it to support.</li></ol></section>
+          <section class="tab-content" id="advise-20"><h3>Suggested caller language</h3><div class="script-box">“I’ll capture the error and check whether there is an approved workaround or a known service issue.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-20"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-20">Technical note: system; error text; time observed; affected function; steps tried; status page result; ticket ID.</pre><button class="copy-btn" type="button" data-copy="template-20">Copy template</button></div></section>
+          <section class="tab-content" id="docs-20"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Unauthorized Request and Privacy Concern Handling" data-keywords="unauthorized, privacy, disclosure, data request, security concern">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">U</span>Unauthorized Request and Privacy Concern Handling</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Unauthorized Request and Privacy Concern Handling sections">
+            <button class="tab-btn active" type="button" data-tab="overview-21">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-21">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-21">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-21">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-21">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-21"><h3>Purpose</h3><p>Protect customer information when a request appears unauthorized or raises a privacy concern.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-21"><h3>Procedure steps</h3><ol><li>Pause the requested disclosure or change.</li><li>Do not confirm protected information to an unverified person.</li><li>Follow the privacy, security, and incident-reporting procedure.</li><li>Notify the designated team or supervisor through approved channels.</li><li>Document objective facts and the action taken without unnecessary sensitive details.</li></ol></section>
+          <section class="tab-content" id="advise-21"><h3>Suggested caller language</h3><div class="script-box">“I’m unable to proceed with that request until the required authorization is confirmed.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-21"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-21">Privacy note: request type; authorization concern; disclosure/change paused; policy path followed; team notified; incident reference.</pre><button class="copy-btn" type="button" data-copy="template-21">Copy template</button></div></section>
+          <section class="tab-content" id="docs-21"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Voicemail and Callback Request Management" data-keywords="voicemail, callback, message, return call, contact preference">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">V</span>Voicemail and Callback Request Management</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Voicemail and Callback Request Management sections">
+            <button class="tab-btn active" type="button" data-tab="overview-22">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-22">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-22">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-22">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-22">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-22"><h3>Purpose</h3><p>Record and manage callback requests according to approved contact rules.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-22"><h3>Procedure steps</h3><ol><li>Confirm the caller’s preferred authorized callback method and time window.</li><li>Verify the contact details according to policy.</li><li>Capture the reason for callback using minimum necessary information.</li><li>Route the request to the correct queue or owner.</li><li>Explain that a callback request is not a guaranteed appointment unless confirmed.</li></ol></section>
+          <section class="tab-content" id="advise-22"><h3>Suggested caller language</h3><div class="script-box">“I can submit a callback request and explain how the team will handle it.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-22"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-22">Callback note: request date; approved contact method; preferred window; reason; queue/owner; reference number.</pre><button class="copy-btn" type="button" data-copy="template-22">Copy template</button></div></section>
+          <section class="tab-content" id="docs-22"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Waiting Caller and Hold Management" data-keywords="hold, wait, queue, wait time, caller waiting">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">W</span>Waiting Caller and Hold Management</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Waiting Caller and Hold Management sections">
+            <button class="tab-btn active" type="button" data-tab="overview-23">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-23">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-23">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-23">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-23">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-23"><h3>Purpose</h3><p>Keep callers informed and manage holds respectfully.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-23"><h3>Procedure steps</h3><ol><li>Explain why a hold is needed and request permission.</li><li>Use the approved hold interval and return-check process.</li><li>If the review takes longer, return with an update and ask whether the caller can continue waiting.</li><li>Offer approved alternatives when available.</li><li>Document any extended wait or agreed callback.</li></ol></section>
+          <section class="tab-content" id="advise-23"><h3>Suggested caller language</h3><div class="script-box">“May I place you on a brief hold while I check that information? I’ll return with an update.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-23"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-23">Hold note: reason; hold/update intervals per policy; caller preference; result; alternative offered.</pre><button class="copy-btn" type="button" data-copy="template-23">Copy template</button></div></section>
+          <section class="tab-content" id="docs-23"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="eXception and Policy Variance Review" data-keywords="exception, variance, unusual request, policy, approval, nonstandard">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">X</span>eXception and Policy Variance Review</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="eXception and Policy Variance Review sections">
+            <button class="tab-btn active" type="button" data-tab="overview-24">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-24">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-24">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-24">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-24">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-24"><h3>Purpose</h3><p>Route a request that falls outside standard documented handling.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-24"><h3>Procedure steps</h3><ol><li>Clarify the requested exception and business reason.</li><li>Check whether an approved exception pathway exists.</li><li>Do not bypass controls or make an unauthorized commitment.</li><li>Submit the request to the designated approver with relevant facts.</li><li>Explain that the request is pending review and document the decision when received.</li></ol></section>
+          <section class="tab-content" id="advise-24"><h3>Suggested caller language</h3><div class="script-box">“This request needs an authorized review. I can submit the details, but I can’t promise an exception will be approved.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-24"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-24">Exception note: standard process; requested variance; reason; controls checked; approver; submission reference; decision.</pre><button class="copy-btn" type="button" data-copy="template-24">Copy template</button></div></section>
+          <section class="tab-content" id="docs-24"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Year-End Account or Service Review" data-keywords="year-end, annual review, statement, renewal, calendar, review">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">Y</span>Year-End Account or Service Review</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Year-End Account or Service Review sections">
+            <button class="tab-btn active" type="button" data-tab="overview-25">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-25">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-25">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-25">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-25">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-25"><h3>Purpose</h3><p>Support routine year-end questions using current dated reference materials.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-25"><h3>Procedure steps</h3><ol><li>Clarify which year-end document, date, or service event the caller means.</li><li>Confirm the applicable year and current reference material.</li><li>Check published timelines and required actions.</li><li>Explain known steps and direct account-specific questions to the responsible team.</li><li>Document the information provided and any follow-up request.</li></ol></section>
+          <section class="tab-content" id="advise-25"><h3>Suggested caller language</h3><div class="script-box">“I’ll confirm which year and document you’re referring to, then check the current guidance.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-25"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-25">Year-end note: year/document; date range; reference checked; timeline explained; required action; follow-up.</pre><button class="copy-btn" type="button" data-copy="template-25">Copy template</button></div></section>
+          <section class="tab-content" id="docs-25"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+
+      <article class="accordion-item" data-title="Zero-Balance and Account Closure Inquiry" data-keywords="zero balance, account closure, close account, inactive, final balance">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span><span class="letter-tag">Z</span>Zero-Balance and Account Closure Inquiry</span><span class="accordion-icon" aria-hidden="true">&#9660;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tab-buttons" role="tablist" aria-label="Zero-Balance and Account Closure Inquiry sections">
+            <button class="tab-btn active" type="button" data-tab="overview-26">Overview</button>
+            <button class="tab-btn" type="button" data-tab="steps-26">Steps</button>
+            <button class="tab-btn" type="button" data-tab="advise-26">Advise Caller</button>
+            <button class="tab-btn" type="button" data-tab="templates-26">Templates</button>
+            <button class="tab-btn" type="button" data-tab="docs-26">Documents</button>
+          </div>
+          <section class="tab-content active" id="overview-26"><h3>Purpose</h3><p>Handle questions about a zero balance or closure request through approved controls.</p><p><strong>Use when:</strong> The caller’s request matches this topic and the current approved workflow applies.</p></section>
+          <section class="tab-content" id="steps-26"><h3>Procedure steps</h3><ol><li>Verify identity and authority before discussing account details.</li><li>Clarify whether the caller is asking about a zero balance, closure, or both.</li><li>Review the current account status and any pending items.</li><li>Explain applicable requirements without assuming a zero balance means closure is complete.</li><li>Submit or route a closure request only through the approved workflow and confirm the reference.</li></ol></section>
+          <section class="tab-content" id="advise-26"><h3>Suggested caller language</h3><div class="script-box">“I’ll check the account status and explain whether any additional steps are required before closure can be completed.”</div><p>Adapt the wording naturally while following current policy and accessibility needs.</p></section>
+          <section class="tab-content" id="templates-26"><h3>Case note template</h3><div class="template-box-wrapper"><pre class="template-pre" id="template-26">Closure note: caller intent; verification; status reviewed; pending items; request submitted or referral; reference; next step.</pre><button class="copy-btn" type="button" data-copy="template-26">Copy template</button></div></section>
+          <section class="tab-content" id="docs-26"><h3>Related reference materials</h3><ul><li>Current approved procedure or policy for this topic</li><li>Applicable verification, privacy, and escalation guidance</li><li>Relevant system job aid or knowledge article</li></ul><p class="placeholder-label">Portfolio demo: replace these references with approved document links when implementing in a real environment.</p></section>
+        </div>
+      </article>
+</main>
+<div class="empty-state" id="emptyState">No procedures match your search. Try another keyword or select ALL.</div>
+</div>
+<footer>Sample knowledge management portal · 26 alphabetical procedures · Demonstration content for training and portfolio purposes</footer>
+<script>
+const procedureItems=Array.from(document.querySelectorAll('.accordion-item'));
+const alphaFilter=document.getElementById('alphaFilter');
+const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+function makeFilterButton(label){const button=document.createElement('button');button.type='button';button.className='alpha-btn'+(label==='ALL'?' active':'');button.dataset.letter=label;button.textContent=label;button.setAttribute('aria-label',label==='ALL'?'Show all procedures':'Show procedures beginning with '+label);alphaFilter.appendChild(button)}
+makeFilterButton('ALL');letters.forEach(makeFilterButton);
+let activeLetter='ALL';
+const searchInput=document.getElementById('searchInput');
+function filterProcedures(){
+ const query=searchInput.value.trim().toLowerCase();let visibleCount=0;
+ procedureItems.forEach(item=>{
+  const searchable=(item.dataset.title+' '+(item.dataset.keywords||'')+' '+item.innerText).toLowerCase();
+  const matchesSearch=!query||searchable.includes(query);
+  const matchesLetter=activeLetter==='ALL'||item.dataset.title.trim().toUpperCase().startsWith(activeLetter);
+  const show=matchesSearch&&matchesLetter;item.style.display=show?'':'none';
+  if(!show){item.classList.remove('active');item.querySelector('.accordion-header').setAttribute('aria-expanded','false')}
+  if(show)visibleCount++;
+ });
+ document.getElementById('resultsCount').textContent=`Showing ${visibleCount} of ${procedureItems.length} procedures`;
+ document.getElementById('emptyState').style.display=visibleCount?'none':'block';
+}
+alphaFilter.addEventListener('click',event=>{const button=event.target.closest('.alpha-btn');if(!button)return;activeLetter=button.dataset.letter;alphaFilter.querySelectorAll('.alpha-btn').forEach(btn=>btn.classList.toggle('active',btn===button));filterProcedures()});
+searchInput.addEventListener('input',filterProcedures);
+document.querySelectorAll('.accordion-header').forEach(header=>header.addEventListener('click',()=>{const item=header.closest('.accordion-item');const open=item.classList.toggle('active');header.setAttribute('aria-expanded',String(open))}));
+document.querySelectorAll('.tab-buttons').forEach(group=>group.addEventListener('click',event=>{const button=event.target.closest('.tab-btn');if(!button)return;const body=button.closest('.accordion-body');body.querySelectorAll('.tab-btn').forEach(btn=>btn.classList.toggle('active',btn===button));body.querySelectorAll('.tab-content').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab))}));
+document.querySelectorAll('.copy-btn').forEach(button=>button.addEventListener('click',async()=>{const target=document.getElementById(button.dataset.copy);if(!target)return;const original=button.textContent;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(target.innerText)}else{const area=document.createElement('textarea');area.value=target.innerText;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove()}button.textContent='Copied!'}catch(error){button.textContent='Copy unavailable'}setTimeout(()=>button.textContent=original,1600)}));
+</script>
+</body>
+</html>
